@@ -1,6 +1,21 @@
 name: event-studio
 
 services:
+  web:
+    container_name: event-studio-web
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3001
+      API_URL: http://app:3000
+      NEXT_PUBLIC_API_URL: http://localhost:3000
+    ports:
+      - '3001:3001'
+    depends_on:
+      app:
+        condition: service_started
+
   app:
     container_name: event-studio-app
     build:

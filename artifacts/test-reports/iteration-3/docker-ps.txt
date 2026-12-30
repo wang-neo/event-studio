@@ -1,0 +1,5 @@
+NAME                    IMAGE                                                                     COMMAND                  SERVICE    CREATED          STATUS                 PORTS
+event-studio-app        sha256:e50446a83661e50467cd3216de63b198fb2bca658ff5299b4c383cccc15b7a72   "docker-entrypoint.s…"   app        7 minutes ago    Up 7 minutes           0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+event-studio-postgres   postgres:17-alpine                                                        "docker-entrypoint.s…"   postgres   2 hours ago      Up 2 hours (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+event-studio-redis      redis:7-alpine                                                            "docker-entrypoint.s…"   redis      2 hours ago      Up 2 hours (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+event-studio-web        event-studio-web                                                          "docker-entrypoint.s…"   web        15 seconds ago   Up 15 seconds          0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp

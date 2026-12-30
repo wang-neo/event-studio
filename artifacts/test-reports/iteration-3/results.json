@@ -1,0 +1,30 @@
+{
+  "iteration": 3,
+  "scenarios": [
+    {
+      "name": "home",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "register",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "create",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "events",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
