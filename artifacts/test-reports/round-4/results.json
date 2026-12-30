@@ -1,0 +1,1 @@
+{"round":4,"passed":true,"scenarios":[{"name":"dashboard unauthorized state","passed":true,"screenshot":"dashboard-unauthorized.png"},{"name":"dashboard responsive shell","passed":true}],"screenshots":1}
