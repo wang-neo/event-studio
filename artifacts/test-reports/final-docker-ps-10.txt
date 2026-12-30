@@ -1,0 +1,5 @@
+NAME                    IMAGE                COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+event-studio-app        event-studio-app     "docker-entrypoint.s…"   app        18 seconds ago   Up 12 seconds             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+event-studio-postgres   postgres:17-alpine   "docker-entrypoint.s…"   postgres   18 seconds ago   Up 17 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+event-studio-redis      redis:7-alpine       "docker-entrypoint.s…"   redis      18 seconds ago   Up 17 seconds (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+event-studio-web        event-studio-web     "docker-entrypoint.s…"   web        18 seconds ago   Up 12 seconds             0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp

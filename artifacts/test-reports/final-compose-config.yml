@@ -1,0 +1,104 @@
+name: event-studio
+services:
+  app:
+    container_name: event-studio-app
+    environment:
+      DATABASE_URL: postgresql://app:app@postgres:5432/app?schema=public
+      JWT_SECRET: event-studio-local-development-secret
+      NODE_ENV: production
+      PORT: "3000"
+      REDIS_URL: redis://redis:6379
+    networks:
+      default: null
+    build:
+      context: /Users/mac/Code/test-nstack
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+      redis:
+        condition: service_healthy
+        required: true
+    ports:
+      - mode: ingress
+        target: 3000
+        published: "3000"
+        protocol: tcp
+  postgres:
+    container_name: event-studio-postgres
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_USER: app
+    image: postgres:17-alpine
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: postgres_data
+        target: /var/lib/postgresql/data
+        volume: {}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U app -d app
+      timeout: 5s
+      interval: 5s
+      retries: 10
+    ports:
+      - mode: ingress
+        target: 5432
+        published: "5432"
+        protocol: tcp
+  redis:
+    container_name: event-studio-redis
+    image: redis:7-alpine
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: redis_data
+        target: /data
+        volume: {}
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      timeout: 5s
+      interval: 5s
+      retries: 10
+    ports:
+      - mode: ingress
+        target: 6379
+        published: "6379"
+        protocol: tcp
+  web:
+    container_name: event-studio-web
+    environment:
+      API_URL: http://app:3000
+      NEXT_PUBLIC_API_URL: http://localhost:3000
+      PORT: "3001"
+    networks:
+      default: null
+    build:
+      context: /Users/mac/Code/test-nstack/web
+      dockerfile: Dockerfile
+    depends_on:
+      app:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        target: 3001
+        published: "3001"
+        protocol: tcp
+networks:
+  default:
+    name: event-studio_default
+volumes:
+  postgres_data:
+    name: event-studio_postgres_data
+  redis_data:
+    name: event-studio_redis_data
