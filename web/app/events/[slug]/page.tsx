@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '../../components/site-header';
 import SeatMap from './seat-map';
+import { FaqList, ShareButton } from './detail-interactions';
 
 async function getEvent(slug: string) {
   const res = await fetch(
@@ -27,7 +28,7 @@ export default async function EventPage({
       <SiteHeader detail />
       <main className="detail-page shell">
         <div className="detail-actions">
-          <button aria-label="Share event">↗</button>
+          <ShareButton />
           <button aria-label="Log in to like event">♡</button>
         </div>
         <section className="detail-layout">
@@ -150,16 +151,7 @@ export default async function EventPage({
         <section className="faq-section">
           <div className="eyebrow">Good to know</div>
           <h2>FAQ</h2>
-          {[
-            'What time do doors open?',
-            'Can I purchase tickets at the door?',
-            'Am I able to leave and re-enter?',
-          ].map((question) => (
-            <div className="faq-row" key={question}>
-              <span>{question}</span>
-              <b>+</b>
-            </div>
-          ))}
+          <FaqList />
         </section>
       </main>
     </>

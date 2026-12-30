@@ -1,0 +1,1 @@
+{"round":3,"passed":true,"scenarios":[{"name":"event detail with share and content sections","passed":true,"screenshot":"detail-default.png"},{"name":"FAQ expands and collapses","passed":true,"screenshot":"faq-open.png"},{"name":"share button produces copy/share feedback","passed":true}],"screenshots":2}
