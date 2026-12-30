@@ -114,6 +114,23 @@ export default async function EventPage({
         </section>
         <CommercePanel />
         <SeatMap />
+        <section className="gallery-section">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">The community</div>
+              <h2>More to discover</h2>
+            </div>
+            <span className="event-count">
+              Photos and people from this event
+            </span>
+          </div>
+          <div className="gallery-grid">
+            <div className="gallery-tile tile-one">Cards</div>
+            <div className="gallery-tile tile-two">Community</div>
+            <div className="gallery-tile tile-three">Finds</div>
+            <div className="gallery-tile tile-four">Good times</div>
+          </div>
+        </section>
         <section className="content-grid">
           <article>
             <div className="eyebrow">What to expect</div>
