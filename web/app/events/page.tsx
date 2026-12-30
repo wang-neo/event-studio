@@ -11,9 +11,10 @@ type Event = {
   venueName: string;
 };
 
-async function getEvents(): Promise<Event[]> {
+async function getEvents(search?: string): Promise<Event[]> {
+  const query = search ? `?search=${encodeURIComponent(search)}` : '';
   const res = await fetch(
-    `${process.env.API_URL ?? 'http://app:3000'}/events`,
+    `${process.env.API_URL ?? 'http://app:3000'}/events${query}`,
     { cache: 'no-store' },
   );
   return res.ok ? res.json() : [];
@@ -43,8 +44,13 @@ function DateTile({ event }: { event: Event }) {
   );
 }
 
-export default async function Events() {
-  const events = await getEvents();
+export default async function Events({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string }>;
+}) {
+  const { search } = await searchParams;
+  const events = await getEvents(search);
   const featured = events.slice(0, 5);
   return (
     <>
@@ -95,16 +101,26 @@ export default async function Events() {
             </div>
             <span className="event-count">{events.length} shows</span>
           </div>
-          <div className="event-toolbar">
+          <form className="event-toolbar" method="get">
             <input
               className="input search-input"
+              name="search"
+              defaultValue={search}
               placeholder="Search for shows"
             />
-            <button className="filter-button">⌕ Filters</button>
-            <button className="filter-button">Date⌄</button>
-            <button className="filter-button">Anywhere⌄</button>
-            <button className="filter-button">Tags⌄</button>
-          </div>
+            <button className="filter-button" type="submit">
+              ⌕ Search
+            </button>
+            <button className="filter-button" type="button">
+              Date⌄
+            </button>
+            <button className="filter-button" type="button">
+              Anywhere⌄
+            </button>
+            <button className="filter-button" type="button">
+              Tags⌄
+            </button>
+          </form>
           <div className="event-list">
             {events.map((event) => (
               <Link
@@ -133,7 +149,14 @@ export default async function Events() {
           </div>
           {events.length === 0 && (
             <div className="empty-state">
-              No shows yet. Create the first one.
+              <h3>No shows found</h3>
+              <p>
+                Try a different search or create the first event in your
+                community.
+              </p>
+              <Link className="btn" href="/create">
+                Create an event
+              </Link>
             </div>
           )}
         </section>

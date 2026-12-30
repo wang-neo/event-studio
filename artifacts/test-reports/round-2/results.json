@@ -1,0 +1,1 @@
+{"round":2,"passed":true,"scenarios":[{"name":"events default listing","passed":true,"screenshot":"events-default.png"},{"name":"search query updates URL and empty state","passed":true,"screenshot":"events-empty-search.png"}],"screenshots":2}
