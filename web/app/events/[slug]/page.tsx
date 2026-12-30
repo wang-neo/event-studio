@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { SiteHeader } from '../../components/site-header';
 import SeatMap from './seat-map';
 import { FaqList, ShareButton } from './detail-interactions';
+import { CommercePanel } from './commerce-panel';
 
 async function getEvent(slug: string) {
   const res = await fetch(
@@ -111,6 +112,7 @@ export default async function EventPage({
             </div>
           </aside>
         </section>
+        <CommercePanel />
         <SeatMap />
         <section className="content-grid">
           <article>
