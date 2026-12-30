@@ -17,6 +17,12 @@ enum EventVisibility {
   UNLISTED
 }
 
+enum SeatStatus {
+  AVAILABLE
+  SOLD
+  RESERVED
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -51,4 +57,35 @@ model Event {
 
   @@index([status, visibility, startAt])
   @@index([ownerId, status])
+  seatMaps      VenueMap[]
+}
+
+model VenueMap {
+  id        String    @id @default(cuid())
+  eventId   String
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name      String
+  version   Int       @default(0)
+  items     MapItem[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([eventId])
+}
+
+model MapItem {
+  id        String    @id @default(cuid())
+  mapId     String
+  map       VenueMap  @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  label     String
+  x         Float
+  y         Float
+  rotation  Float     @default(0)
+  capacity  Int       @default(1)
+  price     Float     @default(0)
+  status    SeatStatus @default(AVAILABLE)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([mapId, label])
 }

@@ -1,0 +1,1 @@
+{"round":8,"passed":true,"scenarios":[{"name":"VenueMap Prisma persistence model","passed":true},{"name":"owner-protected seat map save API","passed":true},{"name":"seat map version conflict guard","passed":true},{"name":"Docker API rebuild and health","passed":true}],"screenshots":0,"note":"Backend iteration; browser editor UI remains round 9 scope."}

@@ -15,10 +15,15 @@ import { AuthUser } from '../auth/jwt.strategy';
 import { CreateEventDto } from './dto/create-event.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
 import { EventsService } from './events.service';
+import { SeatMapService } from './seat-map.service';
+import { SaveSeatMapDto } from './dto/seat-map.dto';
 
 @Controller('events')
 export class EventsController {
-  constructor(private readonly events: EventsService) {}
+  constructor(
+    private readonly events: EventsService,
+    private readonly seatMaps: SeatMapService,
+  ) {}
 
   @Get()
   list(@Query('search') search?: string) {
@@ -34,6 +39,21 @@ export class EventsController {
   @Get(':slug')
   detail(@Param('slug') slug: string) {
     return this.events.publicBySlug(slug);
+  }
+
+  @Get(':id/seat-map')
+  getSeatMap(@Param('id') id: string) {
+    return this.seatMaps.getPublic(id);
+  }
+
+  @Post(':id/seat-map')
+  @UseGuards(JwtAuthGuard)
+  saveSeatMap(
+    @Param('id') id: string,
+    @Req() request: Request & { user: AuthUser },
+    @Body() input: SaveSeatMapDto,
+  ) {
+    return this.seatMaps.save(request.user.id, id, input);
   }
 
   @Post()
