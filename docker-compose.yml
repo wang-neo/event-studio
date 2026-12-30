@@ -1,6 +1,24 @@
 name: event-studio
 
 services:
+  app:
+    container_name: event-studio-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://app:app@postgres:5432/app?schema=public
+      REDIS_URL: redis://redis:6379
+    ports:
+      - '3000:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   postgres:
     container_name: event-studio-postgres
     image: postgres:17-alpine
