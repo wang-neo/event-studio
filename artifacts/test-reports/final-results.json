@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": {
+    "nestjs_build": true,
+    "nestjs_unit_tests": true,
+    "nestjs_lint": true,
+    "docker_compose_config": true,
+    "docker_stack_running": true,
+    "api_health": true,
+    "web_home": true,
+    "browser_register_create_publish_public_event": true,
+    "query_parameters_preserved": true
+  },
+  "screenshots": [
+    "final-register-dashboard.png",
+    "final-create-dashboard.png",
+    "final-published-dashboard.png",
+    "final-public-event-desktop.png",
+    "final-public-event-query.png"
+  ]
+}
