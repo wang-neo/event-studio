@@ -23,15 +23,19 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+NestJS starter API with PostgreSQL, Prisma, Redis, BullMQ, health checks, Swagger, validation, security headers, and structured logging.
 
 ## Project setup
 
 ```bash
 $ npm install
+$ cp .env.example .env
+$ docker compose up -d
 ```
 
 ## Compile and run the project
+
+The API is available at `http://localhost:3000`, Swagger at `/docs`, and health checks at `/health`.
 
 ```bash
 # development
