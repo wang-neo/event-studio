@@ -4,6 +4,7 @@ import { BullModule } from '@nestjs/bullmq';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from './auth/auth.module';
 import configuration from './configuration';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
@@ -15,7 +16,9 @@ import { RedisModule } from './redis/redis.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [configuration] }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
-    LoggerModule.forRoot({ pinoHttp: { transport: { target: 'pino-pretty' } } }),
+    LoggerModule.forRoot({
+      pinoHttp: { transport: { target: 'pino-pretty' } },
+    }),
     BullModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
@@ -30,6 +33,7 @@ import { RedisModule } from './redis/redis.module';
       },
     }),
     DatabaseModule,
+    AuthModule,
     RedisModule,
     HealthModule,
   ],

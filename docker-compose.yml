@@ -11,6 +11,7 @@ services:
       PORT: 3000
       DATABASE_URL: postgresql://app:app@postgres:5432/app?schema=public
       REDIS_URL: redis://redis:6379
+      JWT_SECRET: event-studio-local-development-secret
     ports:
       - '3000:3000'
     depends_on:

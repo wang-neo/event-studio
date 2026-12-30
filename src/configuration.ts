@@ -6,4 +6,7 @@ export default () => ({
   redis: {
     url: process.env.REDIS_URL ?? 'redis://localhost:6379',
   },
+  auth: {
+    jwtSecret: process.env.JWT_SECRET ?? 'change-me-in-production',
+  },
 });

@@ -1,0 +1,62 @@
+event-studio-app  | Prisma schema loaded from prisma/schema.prisma
+event-studio-app  | Datasource "db": PostgreSQL database "app", schema "public" at "postgres:5432"
+event-studio-app  | 
+event-studio-app  | 1 migration found in prisma/migrations
+event-studio-app  | 
+event-studio-app  | Applying migration `20261230110338_add_users`
+event-studio-app  | 
+event-studio-app  | The following migration(s) have been applied:
+event-studio-app  | 
+event-studio-app  | migrations/
+event-studio-app  |   └─ 20261230110338_add_users/
+event-studio-app  |     └─ migration.sql
+event-studio-app  |       
+event-studio-app  | All migrations have been successfully applied.
+event-studio-app  | [11:05:19.887] INFO (1): Starting Nest application...
+event-studio-app  |     context: "NestFactory"
+event-studio-app  | [11:05:19.887] INFO (1): ConfigLoadedModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.887] INFO (1): DatabaseModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.887] INFO (1): PassportModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.887] INFO (1): ConfigHostModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.887] INFO (1): ThrottlerModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): ConfigModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): ConfigModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): TerminusModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): LoggerModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): HealthModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): BullModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): RedisModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): AppModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): JwtModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): AuthModule dependencies initialized
+event-studio-app  |     context: "InstanceLoader"
+event-studio-app  | [11:05:19.888] INFO (1): AppController {/}:
+event-studio-app  |     context: "RoutesResolver"
+event-studio-app  | [11:05:19.888] INFO (1): Mapped {/, GET} route
+event-studio-app  |     context: "RouterExplorer"
+event-studio-app  | [11:05:19.888] INFO (1): AuthController {/auth}:
+event-studio-app  |     context: "RoutesResolver"
+event-studio-app  | [11:05:19.888] INFO (1): Mapped {/auth/register, POST} route
+event-studio-app  |     context: "RouterExplorer"
+event-studio-app  | [11:05:19.888] INFO (1): Mapped {/auth/login, POST} route
+event-studio-app  |     context: "RouterExplorer"
+event-studio-app  | [11:05:19.888] INFO (1): HealthController {/health}:
+event-studio-app  |     context: "RoutesResolver"
+event-studio-app  | [11:05:19.888] INFO (1): Mapped {/health, GET} route
+event-studio-app  |     context: "RouterExplorer"
+event-studio-app  | [11:05:19.888] INFO (1): Nest application successfully started
+event-studio-app  |     context: "NestApplication"

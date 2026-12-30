@@ -1,0 +1,36 @@
+{
+  "iteration": 1,
+  "scenarios": [
+    {
+      "name": "register success",
+      "expected": 201,
+      "actual": 201,
+      "passed": true
+    },
+    {
+      "name": "duplicate registration rejected",
+      "expected": 409,
+      "actual": 409,
+      "passed": true
+    },
+    {
+      "name": "login success",
+      "expected": 201,
+      "actual": 201,
+      "passed": true
+    },
+    {
+      "name": "invalid login rejected",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "name": "JWT protected profile",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
