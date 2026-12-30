@@ -1,0 +1,35 @@
+{
+  "roundsCompleted": 10,
+  "passed": true,
+  "checks": {
+    "build": true,
+    "unitTests": true,
+    "lint": true,
+    "dockerComposeConfig": true,
+    "cleanDockerRebuild": true,
+    "health": true,
+    "web": true,
+    "responsiveEgoBrowser": true,
+    "seatMapApiModel": true,
+    "seatMapResponsiveInteraction": true,
+    "seededPublicEventDetail": true
+  },
+  "viewports": [
+    "1440x900",
+    "1024x768",
+    "390x844"
+  ],
+  "screenshots": 18,
+  "reports": [
+    "round-1",
+    "round-2",
+    "round-3",
+    "round-4",
+    "round-5",
+    "round-6",
+    "round-7",
+    "round-8",
+    "round-9",
+    "final"
+  ]
+}
