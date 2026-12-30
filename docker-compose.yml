@@ -1,8 +1,8 @@
-name: y-self
+name: event-studio
 
 services:
   postgres:
-    container_name: y-self-postgres
+    container_name: event-studio-postgres
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: app
@@ -19,7 +19,7 @@ services:
       retries: 10
 
   redis:
-    container_name: y-self-redis
+    container_name: event-studio-redis
     image: redis:7-alpine
     ports:
       - '6379:6379'

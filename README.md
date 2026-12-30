@@ -23,11 +23,11 @@
 
 ## Description
 
-# Y Self
+# Event Studio
 
 NestJS starter API with PostgreSQL, Prisma, Redis, BullMQ, health checks, Swagger, validation, security headers, and structured logging.
 
-Docker Compose project name: `y-self`. Containers are named `y-self-postgres` and `y-self-redis` so they can be removed together without affecting unrelated projects.
+Docker Compose project name: `event-studio`. Containers are named `event-studio-postgres` and `event-studio-redis` so they can be removed together without affecting unrelated projects.
 
 ## Project setup
 
