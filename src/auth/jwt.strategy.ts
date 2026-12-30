@@ -4,6 +4,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 export type AuthUser = { id: string; email: string };
+type JwtPayload = { sub: string; email: string };
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -18,7 +19,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: AuthUser): AuthUser {
-    return payload;
+  validate(payload: JwtPayload): AuthUser {
+    return { id: payload.sub, email: payload.email };
   }
 }

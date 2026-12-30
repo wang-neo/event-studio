@@ -1,0 +1,100 @@
+event-studio-app  |         "content-length": "564",
+event-studio-app  |         "etag": "W/\"234-ur4Uo5YPoBaucIhWqN7fu+CFlZU\""
+event-studio-app  |       }
+event-studio-app  |     }
+event-studio-app  |     responseTime: 6
+event-studio-app  | [12:28:22.017] INFO (1): request completed
+event-studio-app  |     req: {
+event-studio-app  |       "id": 7,
+event-studio-app  |       "method": "GET",
+event-studio-app  |       "url": "/events/february-tcg-show-brooklyn-20270217?card_page=3&booth=8%20J1&page=sv",
+event-studio-app  |       "query": {
+event-studio-app  |         "card_page": "3",
+event-studio-app  |         "booth": "8 J1",
+event-studio-app  |         "page": "sv"
+event-studio-app  |       },
+event-studio-app  |       "params": {
+event-studio-app  |         "splat": [
+event-studio-app  |           "events",
+event-studio-app  |           "february-tcg-show-brooklyn-20270217"
+event-studio-app  |         ]
+event-studio-app  |       },
+event-studio-app  |       "headers": {
+event-studio-app  |         "host": "127.0.0.1:3000",
+event-studio-app  |         "user-agent": "curl/8.7.1",
+event-studio-app  |         "accept": "*/*"
+event-studio-app  |       },
+event-studio-app  |       "remoteAddress": "::ffff:192.168.156.1",
+event-studio-app  |       "remotePort": 19387
+event-studio-app  |     }
+event-studio-app  |     res: {
+event-studio-app  |       "statusCode": 200,
+event-studio-app  |       "headers": {
+event-studio-app  |         "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+event-studio-app  |         "cross-origin-opener-policy": "same-origin",
+event-studio-app  |         "cross-origin-resource-policy": "same-origin",
+event-studio-app  |         "origin-agent-cluster": "?1",
+event-studio-app  |         "referrer-policy": "no-referrer",
+event-studio-app  |         "strict-transport-security": "max-age=31536000; includeSubDomains",
+event-studio-app  |         "x-content-type-options": "nosniff",
+event-studio-app  |         "x-dns-prefetch-control": "off",
+event-studio-app  |         "x-download-options": "noopen",
+event-studio-app  |         "x-frame-options": "SAMEORIGIN",
+event-studio-app  |         "x-permitted-cross-domain-policies": "none",
+event-studio-app  |         "x-xss-protection": "0",
+event-studio-app  |         "access-control-allow-origin": "*",
+event-studio-app  |         "x-ratelimit-limit": "100",
+event-studio-app  |         "x-ratelimit-remaining": "98",
+event-studio-app  |         "x-ratelimit-reset": "60",
+event-studio-app  |         "content-type": "application/json; charset=utf-8",
+event-studio-app  |         "content-length": "564",
+event-studio-app  |         "etag": "W/\"234-ur4Uo5YPoBaucIhWqN7fu+CFlZU\""
+event-studio-app  |       }
+event-studio-app  |     }
+event-studio-app  |     responseTime: 3
+event-studio-app  | [12:28:22.036] INFO (1): request completed
+event-studio-app  |     req: {
+event-studio-app  |       "id": 8,
+event-studio-app  |       "method": "GET",
+event-studio-app  |       "url": "/events?search=February",
+event-studio-app  |       "query": {
+event-studio-app  |         "search": "February"
+event-studio-app  |       },
+event-studio-app  |       "params": {
+event-studio-app  |         "splat": [
+event-studio-app  |           "events"
+event-studio-app  |         ]
+event-studio-app  |       },
+event-studio-app  |       "headers": {
+event-studio-app  |         "host": "127.0.0.1:3000",
+event-studio-app  |         "user-agent": "curl/8.7.1",
+event-studio-app  |         "accept": "*/*"
+event-studio-app  |       },
+event-studio-app  |       "remoteAddress": "::ffff:192.168.156.1",
+event-studio-app  |       "remotePort": 19388
+event-studio-app  |     }
+event-studio-app  |     res: {
+event-studio-app  |       "statusCode": 200,
+event-studio-app  |       "headers": {
+event-studio-app  |         "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+event-studio-app  |         "cross-origin-opener-policy": "same-origin",
+event-studio-app  |         "cross-origin-resource-policy": "same-origin",
+event-studio-app  |         "origin-agent-cluster": "?1",
+event-studio-app  |         "referrer-policy": "no-referrer",
+event-studio-app  |         "strict-transport-security": "max-age=31536000; includeSubDomains",
+event-studio-app  |         "x-content-type-options": "nosniff",
+event-studio-app  |         "x-dns-prefetch-control": "off",
+event-studio-app  |         "x-download-options": "noopen",
+event-studio-app  |         "x-frame-options": "SAMEORIGIN",
+event-studio-app  |         "x-permitted-cross-domain-policies": "none",
+event-studio-app  |         "x-xss-protection": "0",
+event-studio-app  |         "access-control-allow-origin": "*",
+event-studio-app  |         "x-ratelimit-limit": "100",
+event-studio-app  |         "x-ratelimit-remaining": "99",
+event-studio-app  |         "x-ratelimit-reset": "60",
+event-studio-app  |         "content-type": "application/json; charset=utf-8",
+event-studio-app  |         "content-length": "566",
+event-studio-app  |         "etag": "W/\"236-cznX86h+cTwQMKYmlIMeqjJaXHk\""
+event-studio-app  |       }
+event-studio-app  |     }
+event-studio-app  |     responseTime: 6

@@ -1,0 +1,48 @@
+{
+  "iteration": 2,
+  "scenarios": [
+    {
+      "name": "unauthorized create",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "name": "create draft",
+      "expected": 201,
+      "actual": 201,
+      "passed": true
+    },
+    {
+      "name": "private mine",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "draft not public",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    },
+    {
+      "name": "publish",
+      "expected": 201,
+      "actual": 201,
+      "passed": true
+    },
+    {
+      "name": "public detail",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "public search list",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

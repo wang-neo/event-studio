@@ -11,13 +11,17 @@ import { HealthModule } from './health/health.module';
 import { LoggerModule } from 'nestjs-pino';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { RedisModule } from './redis/redis.module';
+import { EventsModule } from './events/events.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [configuration] }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     LoggerModule.forRoot({
-      pinoHttp: { transport: { target: 'pino-pretty' } },
+      pinoHttp: {
+        redact: ['req.headers.authorization', 'req.headers.cookie'],
+        transport: { target: 'pino-pretty' },
+      },
     }),
     BullModule.forRootAsync({
       inject: [ConfigService],
@@ -34,6 +38,7 @@ import { RedisModule } from './redis/redis.module';
     }),
     DatabaseModule,
     AuthModule,
+    EventsModule,
     RedisModule,
     HealthModule,
   ],
