@@ -113,7 +113,7 @@ export default async function EventPage({
           </aside>
         </section>
         <CommercePanel />
-        <SeatMap />
+        <SeatMap eventId={event.id} />
         <section className="gallery-section">
           <div className="section-heading">
             <div>
