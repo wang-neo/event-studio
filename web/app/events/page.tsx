@@ -1,3 +1,38 @@
 import Link from 'next/link';
-async function getEvents(){const res=await fetch(`${process.env.API_URL??'http://app:3000'}/events`,{cache:'no-store'});return res.ok?res.json():[];}
-export default async function Events(){const events=await getEvents();return <><header className="shell nav"><Link className="brand" href="/">event<span>studio</span></Link><nav className="navlinks"><Link href="/login">Sign in</Link><Link className="btn" href="/create">Create an event</Link></nav></header><main className="shell section"><div className="eyebrow">Discover</div><h1 style={{fontSize:56}}>Upcoming events</h1><div className="filters"><input className="input" placeholder="Search events or cities"/></div><div className="grid">{events.map((e:{slug:string;title:string;city:string;startAt:string})=><Link className="card" href={`/events/${e.slug}`} key={e.slug}><div className="card-art">{e.title}</div><div className="card-body"><div className="eyebrow">{new Date(e.startAt).toLocaleDateString()}</div><h3>{e.title}</h3><div className="meta">📍 {e.city}</div></div></Link>)}</div>{events.length===0&&<p>No events yet. Be the first to create one.</p>}</main></>}
+
+type Event = { slug: string; title: string; city: string; state?: string; startAt: string; endAt: string; venueName: string };
+
+async function getEvents(): Promise<Event[]> {
+  const res = await fetch(`${process.env.API_URL ?? 'http://app:3000'}/events`, { cache: 'no-store' });
+  return res.ok ? res.json() : [];
+}
+
+function dateLabel(event: Event) {
+  const start = new Date(event.startAt);
+  const end = new Date(event.endAt);
+  const sameDay = start.toDateString() === end.toDateString();
+  const format = (date: Date) => date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return sameDay ? format(start) : `${format(start)} – ${format(end)}`;
+}
+
+function DateTile({ event }: { event: Event }) {
+  const date = new Date(event.startAt);
+  return <div className="date-tile"><strong>{date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}</strong><b>{date.getDate()}</b><span>{date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</span></div>;
+}
+
+export default async function Events() {
+  const events = await getEvents();
+  const featured = events.slice(0, 5);
+  return <>
+    <header className="site-header"><div className="shell nav"><Link className="brand" href="/"><span className="brand-mark">✦</span> event<span>studio</span></Link><nav className="navlinks"><Link href="/">How it works</Link><Link href="/events">Browse events</Link><Link href="/login">Sign in</Link><Link className="btn" href="/create">Create an event</Link></nav><button className="menu-button" aria-label="Open menu">☰</button></div></header>
+    <main>
+      <section className="browse-shell shell">
+        <div className="featured-head"><div><div className="eyebrow">Find your people</div><h1>Featured shows</h1></div><div className="carousel-dots"><span className="active"/><span/><span/><span/><span/></div></div>
+        <div className="featured-grid">{featured.map((event, index) => <Link className={`featured-card featured-${index}`} href={`/events/${event.slug}`} key={event.slug}><div className="featured-art"><span className="art-label">Featured event</span><span className="art-title">{event.title}</span></div><div className="featured-copy"><h3>{event.title}</h3><p>{dateLabel(event)} · {event.city}{event.state ? `, ${event.state}` : ''}</p><strong>Get tickets →</strong></div></Link>)}</div>
+      </section>
+      <section className="shell section upcoming-section"><div className="section-head"><div><div className="eyebrow">Explore the calendar</div><h2>Upcoming shows</h2></div><span className="event-count">{events.length} shows</span></div><div className="event-toolbar"><input className="input search-input" placeholder="Search for shows"/><button className="filter-button">⌕ Filters</button><button className="filter-button">Date⌄</button><button className="filter-button">Anywhere⌄</button><button className="filter-button">Tags⌄</button></div><div className="event-list">{events.map(event => <Link className="event-row" href={`/events/${event.slug}`} key={event.slug}><DateTile event={event}/><div className="event-row-art"/><div className="event-row-copy"><h3>{event.title}</h3><p>{dateLabel(event)}</p><span>📍 {event.city}{event.state ? `, ${event.state}` : ''}</span></div><button className="save-button" aria-label={`Save ${event.title}`}>♡</button></Link>)}</div>{events.length === 0 && <div className="empty-state">No shows yet. Create the first one.</div>}</section>
+      <section className="location-section"><div className="shell"><div className="eyebrow">Explore nearby</div><h2>Browse by location</h2><p>Find events in cities and communities around you.</p><div className="location-tabs"><button className="active">Cities</button><button>States</button><button>Provinces</button></div><div className="location-grid">{['Atlanta, GA','Austin, TX','Boston, MA','Chicago, IL','Dallas, TX','Los Angeles, CA','Miami, FL','New York, NY','Philadelphia, PA','Phoenix, AZ','San Diego, CA','Seattle, WA'].map(city => <Link href={`/events?city=${city}`} key={city}>{city}<span>→</span></Link>)}</div></div></section>
+    </main>
+    <footer className="site-footer"><div className="shell footer-grid"><div><Link className="brand" href="/"><span className="brand-mark">✦</span> event<span>studio</span></Link><p>Find, host, and share events worth showing up for.</p></div><div><b>Discover</b><Link href="/events">Browse events</Link><Link href="/">How it works</Link></div><div><b>Host</b><Link href="/create">Create an event</Link><Link href="/login">Sign in</Link></div><div><b>Event Studio</b><Link href="/">About</Link><Link href="/">Contact</Link></div></div><div className="shell footer-bottom">© 2026 Event Studio <span>Privacy · Terms</span></div></footer>
+  </>;
+}

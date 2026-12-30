@@ -1,3 +1,24 @@
-import Link from 'next/link'; import { notFound } from 'next/navigation';
-async function getEvent(slug:string){const res=await fetch(`${process.env.API_URL??'http://app:3000'}/events/${slug}`,{cache:'no-store'});if(!res.ok)return null;return res.json();}
-export default async function EventPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const e=await getEvent(slug);if(!e)notFound();return <><header className="shell nav"><Link className="brand" href="/">event<span>studio</span></Link><nav className="navlinks"><Link href="/events">Browse events</Link><Link className="btn" href="/create">Create an event</Link></nav></header><main className="shell"><section className="detail-hero"><div className="detail-art"/><div className="detail-info"><div className="eyebrow">{new Date(e.startAt).toLocaleDateString()}</div><h1 style={{fontSize:54}}>{e.title}</h1><p>📍 {e.venueName}<br/>{e.addressLine1}, {e.city}{e.state?`, ${e.state}`:''}</p><p>🕙 {new Date(e.startAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} – {new Date(e.endAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</p><button className="btn">Get tickets</button></div></section><section className="panel"><div className="eyebrow">About this event</div><h2>Come together and make it memorable.</h2><p style={{whiteSpace:'pre-wrap',maxWidth:760}}>{e.description}</p></section><section className="panel"><div className="eyebrow">Hosted by</div><h3>{e.owner.displayName}</h3><p>Creating welcoming experiences for the community.</p></section></main></>}
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+async function getEvent(slug: string) {
+  const res = await fetch(`${process.env.API_URL ?? 'http://app:3000'}/events/${slug}`, { cache: 'no-store' });
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const event = await getEvent(slug);
+  if (!event) notFound();
+  const start = new Date(event.startAt);
+  const end = new Date(event.endAt);
+  return <>
+    <header className="detail-header"><div className="shell detail-nav"><Link className="brand" href="/"><span className="brand-mark">✦</span> event<span>studio</span></Link><span className="detail-city">{event.city}{event.state ? `, ${event.state}` : ''}</span><div className="detail-actions"><button aria-label="Share event">↗</button><button aria-label="Log in to like event">♡</button></div></div></header>
+    <main className="detail-page shell">
+      <section className="detail-layout"><div className="detail-poster"><span>EVENT<br/>POSTER</span></div><div className="detail-main"><div className="eyebrow">{start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</div><h1>{event.title}</h1><div className="detail-location"><strong>📍 {event.venueName}</strong><span>{event.addressLine1}, {event.city}{event.state ? `, ${event.state}` : ''}</span></div><div className="detail-time"><strong>{start.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</strong><span>{start.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} – {end.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</span></div><div className="detail-stat"><span>✦</span><b>0</b><small>vendors</small><span>◈</span><b>0</b><small>sponsors</small></div></div></section>
+      <section className="detail-content"><div className="detail-about"><div className="eyebrow">About</div><h2>Come together and make it memorable.</h2><p>{event.description}</p><div className="detail-tags"><span>Collectibles</span><span>Community</span><span>Local event</span></div></div><aside className="detail-side"><div className="detail-price"><span>Tickets from</span><strong>Free</strong><button className="btn">See tickets</button></div><div className="detail-host"><div className="host-avatar">{event.owner.displayName[0]}</div><div><b>Meet your host</b><p>{event.owner.displayName}</p></div></div></aside></section>
+      <section className="faq-section"><div className="eyebrow">Good to know</div><h2>FAQ</h2>{['What time do doors open?','Can I purchase tickets at the door?','Am I able to leave and re-enter?'].map(question => <div className="faq-row" key={question}><span>{question}</span><b>+</b></div>)}</section>
+    </main>
+  </>;
+}
