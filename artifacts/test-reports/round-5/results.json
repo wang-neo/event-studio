@@ -1,0 +1,1 @@
+{"round":5,"passed":true,"scenarios":[{"name":"host editor desktop sections and preview","passed":true,"screenshot":"editor-desktop.png"},{"name":"host editor responsive mobile form","passed":true,"screenshot":"editor-mobile.png"},{"name":"editor loading/error/save state implementation","passed":true}],"screenshots":2}
